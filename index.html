@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- מדיניות אבטחה: קוד נטען רק מהאתר עצמו ומ-Google (Firebase); אין קוד מוטמע בדף, ואין תקשורת עם שרתים אחרים -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2563eb">
+<title>דיווח שעות</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1 id="title">דיווח שעות</h1>
+  <span id="sync-badge" class="sync-badge" hidden></span>
+</header>
+<main>
+  <section id="view-home" class="view"></section>
+  <section id="view-log" class="view" hidden></section>
+  <section id="view-reports" class="view" hidden></section>
+  <section id="view-settings" class="view" hidden></section>
+</main>
+<nav class="tabbar">
+  <button data-view="home" class="active"><span class="ic">🏠</span>היום</button>
+  <button data-view="log"><span class="ic">📋</span>יומן</button>
+  <button data-view="reports"><span class="ic">📊</span>דוחות</button>
+  <button data-view="settings"><span class="ic">⚙️</span>הגדרות</button>
+</nav>
+<dialog id="dlg"></dialog>
+<div id="toast" hidden></div>
+<script src="firebase-config.js"></script>
+<script src="xlsx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
